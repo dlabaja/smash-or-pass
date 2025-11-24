@@ -1,11 +1,13 @@
 from flask import Flask
 
+from managers.start_manager import StartManager
+
 app = Flask(__name__)
 
 
 @app.route("/")
 def main():  # put application's code here
-    return "Main page"
+    return "Smash or Pass"
 
 @app.route("/register")
 def register():
@@ -28,4 +30,5 @@ def profile():
     return "Profile of..."
 
 if __name__ == "__main__":
+    StartManager().start()
     app.run()
