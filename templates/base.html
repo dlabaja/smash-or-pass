@@ -18,12 +18,21 @@
         <img src="../static/logo.png" style="width: 80px">
     </div>
     <nav class="flex-row flex-grow">
+        {% if username %}
+        <div>
+            <a href="/profile/{{ username }}">Profile</a>
+        </div>
+        <div>
+            <a href="/logout">Logout</a>
+        </div>
+        {% else %}
         <div>
             <a href="/login">Create new post</a>
         </div>
         <div>
             <a href="/register">Register</a>
         </div>
+        {% endif %}
     </nav>
 </header>
 <main>

@@ -4,8 +4,8 @@ from flask import render_template, Request
 class Controller:
     template_path = None
 
-    def get_template(self):
-        return render_template(self.template_path)
+    def get_template(self, **params):
+        return render_template(self.template_path, **params)
 
     def process_request(self, request: Request):
         match request.method:

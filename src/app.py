@@ -1,11 +1,17 @@
+import os
+
 from flask import Flask, request
 
 from managers.start_manager import StartManager
 from src.controller.home_controller import HomeController
 from src.controller.register_controller import RegisterController
 from src.managers.context_manager import ContextManager
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__, template_folder="../templates", static_folder="../static")
+app.secret_key = os.getenv("SECRET_KEY")
 ctx = ContextManager()
 
 
@@ -29,8 +35,8 @@ def logout():
     return "Login"
 
 
-@app.route("/create")
-def create():
+@app.route("/new")
+def new():
     return "Create new post"
 
 
