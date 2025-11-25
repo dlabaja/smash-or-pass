@@ -1,0 +1,14 @@
+body {
+    max-width: 1000px;
+    font-family: arial, serif;
+    font-size: 16px;
+    color: #202d3d;
+}
+
+a {
+    text-decoration: none;
+}
+
+.navLink {
+    text-decoration: none;
+}
