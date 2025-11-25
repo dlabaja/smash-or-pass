@@ -1,8 +1,10 @@
 from flask import Flask
 
 from managers.start_manager import StartManager
+from src.managers.context_manager import ContextManager
 
 app = Flask(__name__)
+ctx = ContextManager()
 
 
 @app.route("/")
@@ -30,5 +32,5 @@ def profile():
     return "Profile of..."
 
 if __name__ == "__main__":
-    StartManager().start()
+    StartManager().start(ctx)
     app.run()

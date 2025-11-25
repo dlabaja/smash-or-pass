@@ -1,6 +1,3 @@
-from src.managers.database_manager import DatabaseManager
-
-
 class StartManager:
-    def start(self):
-        DatabaseManager().start()
+    def start(self, ctx):
+        ctx.db.start()
