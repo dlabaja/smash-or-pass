@@ -1,24 +1,31 @@
-from flask import Flask, render_template
+from flask import Flask, request
 
 from managers.start_manager import StartManager
+from src.controller.home_controller import HomeController
+from src.controller.register_controller import RegisterController
 from src.managers.context_manager import ContextManager
 
-app = Flask(__name__, template_folder="../templates")
+app = Flask(__name__, template_folder="../templates", static_folder="../static")
 ctx = ContextManager()
 
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return HomeController().process_request(request)
 
 
-@app.route("/register")
+@app.route("/register", methods=["GET", "POST"])
 def register():
-    return "Register"
+    return RegisterController().process_request(request)
 
 
 @app.route("/login")
 def login():
+    return "Login"
+
+
+@app.route("/logout")
+def logout():
     return "Login"
 
 
