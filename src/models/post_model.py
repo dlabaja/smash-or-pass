@@ -1,3 +1,4 @@
+from sqlalchemy import ForeignKey
 from sqlalchemy.orm import Mapped, relationship, mapped_column
 
 from src.managers.database_manager import Base
@@ -11,4 +12,5 @@ class PostModel(Base):
     link: Mapped[str]
     smashes: Mapped[int]
     passes: Mapped[int]
+    author_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
     author: Mapped["UserModel"] = relationship()
