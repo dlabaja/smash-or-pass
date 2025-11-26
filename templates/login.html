@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Login</h1>
+<form method="POST" class="flex-column">
+    <label>
+        Username
+        <input type="text" name="username" required>
+    </label>
+
+    <label>
+        Password
+        <input type="password" name="password" required>
+    </label>
+
+    {{ error_message }}
+
+    <div>
+        <button type="submit">Login</button>
+    </div>
+</form>
+{% endblock %}

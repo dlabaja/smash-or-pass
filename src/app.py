@@ -4,6 +4,7 @@ from flask import Flask, request
 
 from managers.start_manager import StartManager
 from src.controller.home_controller import HomeController
+from src.controller.login_controller import LoginController
 from src.controller.logout_controller import LogoutController
 from src.controller.register_controller import RegisterController
 from dotenv import load_dotenv
@@ -26,9 +27,9 @@ def register():
     return RegisterController().process_request(request)
 
 
-@app.route("/login")
+@app.route("/login", methods=["GET", "POST"])
 def login():
-    return "Login"
+    return LoginController().process_request(request)
 
 
 @app.route("/logout")

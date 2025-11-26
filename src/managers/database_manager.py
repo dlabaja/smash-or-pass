@@ -1,9 +1,14 @@
-from sqlalchemy import create_engine
+from typing import Type, Optional, TypeVar
+
+from sqlalchemy import create_engine, select
 from sqlalchemy.orm import DeclarativeBase, Session
 
 
 class Base(DeclarativeBase):
     pass
+
+
+T = TypeVar("T")
 
 
 class DatabaseManager:
@@ -27,3 +32,17 @@ class DatabaseManager:
         except:
             print("Add failed")
             return False
+
+    # omg udělal jsem generiku v pythonu
+    def select_first(self, model: Type[T], *conditions) -> Optional[T]:
+        select = self.select_all(model, *conditions)
+        if select:
+            return select[0]
+        return select
+
+    def select_all(self, model: Type[T], *conditions) -> Optional[T]:
+        stmt = select(model)
+        for c in conditions:
+            stmt = stmt.where(c)
+        with Session(self.engine) as session:
+            return session.execute(stmt).scalars().all()

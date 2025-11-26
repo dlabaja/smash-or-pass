@@ -1,7 +1,5 @@
-import secrets
-
 from email_validator import validate_email
-from flask import url_for, make_response, session
+from flask import url_for, session
 from werkzeug.utils import redirect
 
 from src.controller.controller import Controller
@@ -14,10 +12,10 @@ class RegisterController(Controller):
     template_path = "register.html"
 
     def _process_POST(self, request):
-        username = request.form.get("username")
-        password = request.form.get("password")
-        confirm_password = request.form.get("confirm_password")
-        email = request.form.get("email")
+        username = request.form.get("username").strip()
+        password = request.form.get("password").strip()
+        confirm_password = request.form.get("confirm_password").strip()
+        email = request.form.get("email").strip()
 
         if password != confirm_password:
             return self.get_template(error_message="Passwords don't match")
@@ -31,7 +29,7 @@ class RegisterController(Controller):
 
         if not User.register(username, password, email):
             return self.get_template(error_message="Invalid data")
-        
+
         session[SessionsEnum.USERNAME] = username
 
         return redirect(url_for(PagesEnum.HOME))
