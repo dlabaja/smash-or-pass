@@ -1,7 +1,5 @@
-from flask import session
-
 from src.ctx import ctx
-from src.enums.sessions_enum import SessionsEnum
+from src.data.user import User
 from src.models.interaction_model import InteractionModel
 from src.models.post_model import PostModel
 
@@ -30,7 +28,7 @@ class Post:
         interaction = InteractionModel(
             is_smashed=is_smashed,
             post_id=id,
-            user_id=session.get(SessionsEnum.USER_ID)
+            user_id=User.get_id()
         )
 
         return ctx.db.add_all([post, interaction])
@@ -42,4 +40,5 @@ class Post:
     @staticmethod
     def user_interacted_already(id, user_id) -> bool:
         return ctx.db.select_first(InteractionModel,
-                                   InteractionModel.post_id == id and InteractionModel.user_id == user_id) is not None
+                                   InteractionModel.post_id == id,
+                                   InteractionModel.user_id == user_id) is not None

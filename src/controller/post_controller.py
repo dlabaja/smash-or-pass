@@ -13,9 +13,8 @@ class PostController(Controller):
         post = Post.get(kwargs.get("id"))
         if not post:
             return "Not found", 404
-        print(session.get(SessionsEnum.USER_ID))
 
-        cannot_vote = Post.user_interacted_already(post.id, session.get(SessionsEnum.USER_ID))
+        cannot_vote = Post.user_interacted_already(post.image_id, User.get_id()) or not User.is_logged()
         author = User.get(post.author_id)
 
         return self.get_template(

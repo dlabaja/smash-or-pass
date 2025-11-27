@@ -23,7 +23,6 @@ class User:
             return None
         if not check_hash(user.password, password):
             return None
-        print(user.username)
         return user
 
     @staticmethod
@@ -44,3 +43,11 @@ class User:
     @staticmethod
     def get(id):
         return ctx.db.select_first(UserModel, UserModel.id == id)
+
+    @staticmethod
+    def is_logged():
+        return session.get(SessionsEnum.USER_ID) is not None
+
+    @staticmethod
+    def get_id():
+        return session.get(SessionsEnum.USER_ID)

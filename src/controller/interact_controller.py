@@ -2,15 +2,15 @@ from flask import Request, redirect, url_for, session
 
 from src.controller.controller import Controller
 from src.data.post import Post
+from src.data.user import User
 from src.enums.pages_enum import PagesEnum
-from src.enums.sessions_enum import SessionsEnum
 
 
 class InteractController(Controller):
     def _process_POST(self, request: Request, **kwargs):
-        is_smashed = request.form.get("is_smashed")
+        is_smashed = True if request.form.get("is_smashed") == "true" else False
         id = request.form.get("post_id")
-        if Post.user_interacted_already(id, session.get(SessionsEnum.USER_ID)):
+        if Post.user_interacted_already(id, User.get_id()):
             return redirect(url_for(PagesEnum.POST, id=id))
 
         Post.interact(id, is_smashed)

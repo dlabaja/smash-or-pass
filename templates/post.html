@@ -10,13 +10,13 @@
     <form action="{{ url_for('interact') }}" method="POST" style="display:inline">
         <input type="hidden" name="post_id" value="{{ post_id }}">
         <input type="hidden" name="is_smashed" value="true">
-        <button type="submit" {% if cannot_vote %}disabled{% endif %}>Smash</button>
+        <button type="submit" {% if cannot_vote %}disabled="disabled" {% endif %}>Smash</button>
     </form>
 
     <form action="{{ url_for('interact') }}" method="POST" style="display:inline">
         <input type="hidden" name="post_id" value="{{ post_id }}">
         <input type="hidden" name="is_smashed" value="false">
-        <button type="submit" {% if cannot_vote %}disabled{% endif %}>Pass</button>
+        <button type="submit" {% if cannot_vote %}disabled="disabled" {% endif %}>Pass</button>
     </form>
 </div>
 {% endblock %}
