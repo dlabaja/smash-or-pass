@@ -27,9 +27,10 @@ class RegisterController(Controller):
         except:
             return self.get_template(error_message="Invalid email")
 
-        if not User.register(username, password, email):
+        user = User.register(username, password, email)
+        if not user:
             return self.get_template(error_message="Invalid data")
 
-        session[SessionsEnum.USERNAME] = username
+        User.add_to_session(user)
 
         return redirect(url_for(PagesEnum.HOME))

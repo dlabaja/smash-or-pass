@@ -22,6 +22,9 @@ class CreateNewPostController(Controller):
         description = request.form.get("description") or ""
         id = uuid.uuid4().hex
 
+        if file is None:
+            return self.get_template(error_message="No file")
+
         image_valid = self.process_image(file, filename, id)
         if not image_valid:
             return self.get_template(error_message="Invalid image")
@@ -36,11 +39,10 @@ class CreateNewPostController(Controller):
         if not has_image_extension(filename):
             return False
 
-        # https://stackoverflow.com/questions/889333/how-to-check-if-a-file-is-a-valid-image-file
         try:
-            img = Image.open(file.stream)
-            img.verify()
-            file.save(Path("..", "uploads", f"{id}{Path(filename).suffix}"))
+            with Image.open(file.stream) as img:
+                img.load()
+                img.save(Path("..", "uploads", f"{id}.webp"), "WEBP")
         except Exception as e:
             print(e)
             return False

@@ -29,8 +29,8 @@ class DatabaseManager:
                 session.add_all(objects)
                 session.commit()
                 return True
-        except:
-            print("Add failed")
+        except Exception as e:
+            print(e)
             return False
 
     # omg udělal jsem generiku v pythonu

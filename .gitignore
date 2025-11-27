@@ -114,3 +114,4 @@ venv.bak/
 .DS_Store
 
 database
+uploads

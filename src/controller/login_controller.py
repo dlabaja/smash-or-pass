@@ -1,9 +1,8 @@
-from flask import Request, session, redirect, url_for
+from flask import Request, redirect, url_for
 
 from src.controller.controller import Controller
 from src.data.user import User
 from src.enums.pages_enum import PagesEnum
-from src.enums.sessions_enum import SessionsEnum
 
 
 class LoginController(Controller):
@@ -16,7 +15,5 @@ class LoginController(Controller):
         if not user:
             return self.get_template(error_message="User not found")
 
-        session[SessionsEnum.USERNAME] = username
-        session[SessionsEnum.USER_ID] = user.id
-        session[SessionsEnum.IS_ADMIN] = user.is_admin
+        User.add_to_session(user)
         return redirect(url_for(PagesEnum.HOME))

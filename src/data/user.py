@@ -1,17 +1,20 @@
+from flask import session
+
 from src.ctx import ctx
+from src.enums.sessions_enum import SessionsEnum
 from src.models.user_model import UserModel
 from src.utils.hash_utils import hash_str, check_hash
 
 
 class User:
     @staticmethod
-    def register(username: str, password: str, email: str) -> bool:
+    def register(username: str, password: str, email: str) -> UserModel | None:
         user = UserModel(
             username=username,
             password=hash_str(password),
             email=email
         )
-        return ctx.db.add(user)
+        return user if ctx.db.add(user) else None
 
     @staticmethod
     def login(username: str, password: str) -> UserModel | None:
@@ -22,3 +25,18 @@ class User:
             return None
         print(user.username)
         return user
+
+    @staticmethod
+    def add_to_session(user: UserModel):
+        session[SessionsEnum.USERNAME] = user.username
+        session[SessionsEnum.USER_ID] = user.id
+        session[SessionsEnum.IS_ADMIN] = user.is_admin
+
+    @staticmethod
+    def pop_session():
+        try:
+            session.pop(SessionsEnum.USERNAME)
+            session.pop(SessionsEnum.USER_ID)
+            session.pop(SessionsEnum.IS_ADMIN)
+        except Exception as e:
+            print(e)
