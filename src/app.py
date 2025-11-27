@@ -3,9 +3,11 @@ import os
 from flask import Flask, request
 
 from managers.start_manager import StartManager
+from src.controller.create_new_post_controller import CreateNewPostController
 from src.controller.home_controller import HomeController
 from src.controller.login_controller import LoginController
 from src.controller.logout_controller import LogoutController
+from src.controller.profile_controller import ProfileController
 from src.controller.register_controller import RegisterController
 from dotenv import load_dotenv
 
@@ -37,19 +39,19 @@ def logout():
     return LogoutController().process_request(request)
 
 
-@app.route("/new")
+@app.route("/new", methods=["GET", "POST"])
 def new():
-    return "Create new post"
+    return CreateNewPostController().process_request(request)
 
 
-@app.route("/post")
-def post():
-    return "Post with id"
+@app.route("/post/<id>")
+def post(id):
+    return f"Post with id {id}"
 
 
-@app.route("/profile")
-def profile():
-    return "Profile of..."
+@app.route("/profile/<username>")
+def profile(username):
+    return ProfileController().process_request(request)
 
 
 if __name__ == "__main__":

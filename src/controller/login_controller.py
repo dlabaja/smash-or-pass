@@ -17,5 +17,6 @@ class LoginController(Controller):
             return self.get_template(error_message="User not found")
 
         session[SessionsEnum.USERNAME] = username
+        session[SessionsEnum.USER_ID] = user.id
         session[SessionsEnum.IS_ADMIN] = user.is_admin
         return redirect(url_for(PagesEnum.HOME))
