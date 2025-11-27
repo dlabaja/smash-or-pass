@@ -6,6 +6,6 @@ from src.enums.pages_enum import PagesEnum
 
 
 class LogoutController(Controller):
-    def _process_GET(self, request):
+    def _process_GET(self, request, **kwargs):
         User.pop_session()
         return redirect(url_for(PagesEnum.HOME))

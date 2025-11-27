@@ -16,7 +16,7 @@ class CreateNewPostController(Controller):
     template_path = "create_new_post.html"
 
     # https://flask.palletsprojects.com/en/stable/patterns/fileuploads/
-    def _process_POST(self, request: Request):
+    def _process_POST(self, request: Request, **kwargs):
         file = request.files.get("image")
         filename = secure_filename(file.filename)
         description = request.form.get("description") or ""
@@ -42,7 +42,7 @@ class CreateNewPostController(Controller):
         try:
             with Image.open(file.stream) as img:
                 img.load()
-                img.save(Path("..", "uploads", f"{id}.webp"), "WEBP")
+                img.save(Path("..", "uploads", id), "WEBP")
         except Exception as e:
             print(e)
             return False

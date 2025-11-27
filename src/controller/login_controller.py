@@ -8,7 +8,7 @@ from src.enums.pages_enum import PagesEnum
 class LoginController(Controller):
     template_path = "login.html"
 
-    def _process_POST(self, request: Request):
+    def _process_POST(self, request: Request, **kwargs):
         username = request.form.get("username").strip()
         password = request.form.get("password").strip()
         user = User.login(username, password)

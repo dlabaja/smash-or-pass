@@ -5,13 +5,12 @@ from werkzeug.utils import redirect
 from src.controller.controller import Controller
 from src.data.user import User
 from src.enums.pages_enum import PagesEnum
-from src.enums.sessions_enum import SessionsEnum
 
 
 class RegisterController(Controller):
     template_path = "register.html"
 
-    def _process_POST(self, request):
+    def _process_POST(self, request, **kwargs):
         username = request.form.get("username").strip()
         password = request.form.get("password").strip()
         confirm_password = request.form.get("confirm_password").strip()

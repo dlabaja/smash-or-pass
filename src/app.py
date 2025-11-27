@@ -1,13 +1,15 @@
 import os
 
-from flask import Flask, request
+from flask import Flask, request, render_template
 from werkzeug.exceptions import RequestEntityTooLarge
 
 from managers.start_manager import StartManager
+from src.controller.interact_controller import InteractController
 from src.controller.create_new_post_controller import CreateNewPostController
 from src.controller.home_controller import HomeController
 from src.controller.login_controller import LoginController
 from src.controller.logout_controller import LogoutController
+from src.controller.post_controller import PostController
 from src.controller.profile_controller import ProfileController
 from src.controller.register_controller import RegisterController
 from dotenv import load_dotenv
@@ -24,6 +26,11 @@ app.config['MAX_CONTENT_LENGTH'] = 30 * 1000 * 1000
 @app.errorhandler(RequestEntityTooLarge)
 def handle_large_file(e):
     return "File too large", 413
+
+
+@app.errorhandler(404)
+def page_not_found(e):
+    return render_template("not_found.html"), 404
 
 
 @app.route("/")
@@ -53,12 +60,17 @@ def new():
 
 @app.route("/post/<id>")
 def post(id):
-    return f"Post with id {id}"
+    return PostController().process_request(request, id=id)
 
 
 @app.route("/profile/<username>")
 def profile(username):
     return ProfileController().process_request(request)
+
+
+@app.route("/interact", methods=["POST"])
+def interact():
+    return InteractController().process_request(request)
 
 
 if __name__ == "__main__":

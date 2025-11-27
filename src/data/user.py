@@ -40,3 +40,7 @@ class User:
             session.pop(SessionsEnum.IS_ADMIN)
         except Exception as e:
             print(e)
+
+    @staticmethod
+    def get(id):
+        return ctx.db.select_first(UserModel, UserModel.id == id)
