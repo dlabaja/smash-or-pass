@@ -38,3 +38,8 @@ class Post:
     @staticmethod
     def get(id):
         return ctx.db.select_first(PostModel, PostModel.image_id == id)
+
+    @staticmethod
+    def user_interacted_already(id, user_id) -> bool:
+        return ctx.db.select_first(InteractionModel,
+                                   InteractionModel.post_id == id and InteractionModel.user_id == user_id) is not None

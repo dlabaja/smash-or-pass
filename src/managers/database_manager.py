@@ -38,7 +38,7 @@ class DatabaseManager:
         select = self.select_all(model, *conditions)
         if select:
             return select[0]
-        return select
+        return None
 
     def select_all(self, model: Type[T], *conditions) -> Optional[T]:
         stmt = select(model)

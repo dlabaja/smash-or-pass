@@ -14,6 +14,7 @@ from src.utils.img_utils import has_image_extension
 
 class CreateNewPostController(Controller):
     template_path = "create_new_post.html"
+    requires_login = True
 
     # https://flask.palletsprojects.com/en/stable/patterns/fileuploads/
     def _process_POST(self, request: Request, **kwargs):
@@ -42,7 +43,7 @@ class CreateNewPostController(Controller):
         try:
             with Image.open(file.stream) as img:
                 img.load()
-                img.save(Path("..", "uploads", id), "WEBP")
+                img.save(Path("..", "static", "uploads", id), "WEBP")
         except Exception as e:
             print(e)
             return False

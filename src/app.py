@@ -1,6 +1,6 @@
 import os
 
-from flask import Flask, request, render_template
+from flask import Flask, request, render_template, session
 from werkzeug.exceptions import RequestEntityTooLarge
 
 from managers.start_manager import StartManager
@@ -15,12 +15,19 @@ from src.controller.register_controller import RegisterController
 from dotenv import load_dotenv
 
 from src.ctx import ctx
+from src.enums.sessions_enum import SessionsEnum
 
 load_dotenv()
 
 app = Flask(__name__, template_folder="../templates", static_folder="../static")
 app.secret_key = os.getenv("SECRET_KEY")
 app.config['MAX_CONTENT_LENGTH'] = 30 * 1000 * 1000
+
+
+@app.context_processor
+def global_jinja_vars():
+    username = session.get(SessionsEnum.USERNAME)
+    return dict(username=username)
 
 
 @app.errorhandler(RequestEntityTooLarge)
