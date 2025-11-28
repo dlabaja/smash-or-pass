@@ -1,28 +1,16 @@
 {% extends "base.html" %}
-{% from "macros/post.html" import render_post %}
+{% from "macros/posts.html" import render_posts %}
 
 {% block content %}
-<div>
-    Smash or pass
-    <h2>Most smashed</h2>
-    <div class="posts flex-row">
-        {% for post in top_posts %}
-        {{ render_post(post) }}
-        {% endfor %}
-    </div>
 
-    <h2>Most passed</h2>
-    <div class="posts flex-row">
-        {% for post in bottom_posts %}
-        {{ render_post(post) }}
-        {% endfor %}
-    </div>
+{% if top_posts | length > 0 %}
+{{render_posts(newest_posts, "Newest posts", "newest")}}
+{{render_posts(top_posts, "Most smashed", "top")}}
+{{render_posts(bottom_posts, "Most passed", "bottom")}}
+{% endif %}
+{% if top_posts | length == 0 %}
+<h1>Wow... you interacted with all the posts? epic</h1>
+{% endif %}
 
-    <h2>Newest</h2>
-    <div class="posts flex-row">
-        {% for post in newest_posts %}
-        {{ render_post(post) }}
-        {% endfor %}
-    </div>
-</div>
+
 {% endblock %}

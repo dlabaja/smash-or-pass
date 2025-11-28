@@ -2,27 +2,27 @@
 
 <header class="flex-row justifySpaceBetween width100 alignCenter">
     <nav class="flex-row flex-grow">
-        <div class="navLink">
-            <a href="/new">Create new post</a>
+        <div class="navLink navSection">
+            <a class="navLink" href="/new">Create new post</a>
         </div>
     </nav>
     <a href="/">
-        <img src="../../static/logo.png" style="width: 80px">
+        <img class="logo" src="../../static/logo.png" style="width: 80px">
     </a>
-    <nav class="flex-row flex-grow">
+    <nav class="flex-row flex-grow justifyEnd navSection">
         {% if username %}
         <div>
-            <a href="/profile/{{ username }}">Profile</a>
+            <a class="navLink" href="/profile/{{ username }}">Profile</a>
         </div>
         <div>
-            <a href="/logout">Logout</a>
+            <a class="navLink" href="/logout">Logout</a>
         </div>
         {% else %}
         <div>
-            <a href="/login">Login</a>
+            <a class="navLink" href="/login">Login</a>
         </div>
         <div>
-            <a href="/register">Register</a>
+            <a class="navLink" href="/register">Register</a>
         </div>
         {% endif %}
     </nav>

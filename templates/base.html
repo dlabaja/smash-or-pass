@@ -9,11 +9,12 @@
     <title>Smash or Pass</title>
     <link rel="stylesheet" href="../static/styles/main.css"/>
     <link rel="stylesheet" href="../static/styles/base.css"/>
+    <link rel="stylesheet" href="../static/styles/posts.css"/>
     <link rel="icon" type="image/x-icon" href="../static/favicon/favicon.ico">
 </head>
 <body>
 {{ render_header() }}
-<main>
+<main class="main">
     {% block content %}{% endblock %}
 </main>
 {{ render_footer() }}

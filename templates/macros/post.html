@@ -1,9 +1,10 @@
 {% macro render_post(post) %}
-<div class="post flex-column">
+<div class="postContainer flex-column">
     <div class="flex-column justifyCenter" style="height: 300px">
         <img src="/static/uploads/{{ post.image_id }}"
              alt="{{ post.description }}"
-             style="max-width: 200px">
+             style="max-width: 200px"
+        >
     </div>
     <p>{{ post.description }}</p>
     <p>{{ post.smashes }}</p>

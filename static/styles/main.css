@@ -24,6 +24,10 @@
     justify-content: center;
 }
 
+.justifyEnd {
+    justify-content: flex-end;
+}
+
 .alignCenter {
     align-items: center;
 }
