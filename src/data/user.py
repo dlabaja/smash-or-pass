@@ -18,7 +18,9 @@ class User:
             password=hash_str(password),
             email=email
         )
-        return user if ctx.db.add(user) else None
+        if ctx.db.add(user):
+            return User.get_by_username(username)
+        return None
 
     @staticmethod
     def login(username: str, password: str) -> UserModel | None:

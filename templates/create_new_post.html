@@ -1,22 +1,24 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>Create a new post</h1>
-<form method="POST" enctype=multipart/form-data class="flex-column">
-    <label>
-        Choose an image
-        <input type="file" name="image" required>
-    </label>
+<div class="flex-column" style="gap: 16px">
+    <h1>Create a new post</h1>
+    <form method="POST" enctype=multipart/form-data class="form">
+        <label>
+            Choose an image
+            <input type="file" name="image" required>
+        </label>
 
-    <label>
-        Description
-        <input type="text" name="description">
-    </label>
+        <label>
+            Description
+            <input type="text" name="description">
+        </label>
 
-    {{ error_message }}
+        {{ error_message }}
 
-    <div>
-        <button type="submit">Publish</button>
-    </div>
-</form>
+        <div>
+            <button type="submit">Publish</button>
+        </div>
+    </form>
+</div>
 {% endblock %}

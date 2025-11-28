@@ -16,6 +16,7 @@ from src.controller.register_controller import RegisterController
 from dotenv import load_dotenv
 
 from src.ctx import ctx
+from src.data.user import User
 from src.enums.sessions_enum import SessionsEnum
 
 load_dotenv()
@@ -28,7 +29,8 @@ app.config['MAX_CONTENT_LENGTH'] = 30 * 1000 * 1000
 @app.context_processor
 def global_jinja_vars():
     username = session.get(SessionsEnum.USERNAME)
-    return dict(username=username)
+    can_vote = User.is_logged()
+    return dict(username=username, can_vote=can_vote)
 
 
 @app.template_filter('format_datetime')

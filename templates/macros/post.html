@@ -14,7 +14,11 @@
             <input type="hidden" name="post_id" value="{{ post.image_id }}">
             <input type="hidden" name="is_smashed" value="true">
             <input type="hidden" name="next" value="{{ request.path }}">
-            <button type="submit"><img class="interactionButton" src="../../static/img/smash.webp"/></button>
+            <button type="submit" {% if not can_vote %}disabled="disabled" {% endif %}>
+                <img class="interactionButton"
+                     src="../../static/img/smash.webp"
+                />
+            </button>
         </form>
         <span>Smashes: {{ post.smashes }}</span>
     </div>
@@ -23,7 +27,11 @@
             <input type="hidden" name="post_id" value="{{ post.image_id }}">
             <input type="hidden" name="is_smashed" value="false">
             <input type="hidden" name="next" value="{{ request.path }}">
-            <button type="submit"><img class="interactionButton" src="../../static/img/pass.webp"/></button>
+            <button type="submit" {% if not can_vote %}disabled="disabled" {% endif %}>
+                <img class="interactionButton"
+                     src="../../static/img/pass.webp"
+                />
+            </button>
         </form>
         <span>Passes: {{ post.passes }}</span>
     </div>

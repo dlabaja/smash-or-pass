@@ -2,6 +2,7 @@ from flask import Request
 
 from src.controller.controller import Controller
 from src.data.post import Post
+from src.data.user import User
 
 
 class HomeController(Controller):

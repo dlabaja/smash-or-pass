@@ -64,6 +64,7 @@ class Post:
             return [post for post, interaction in results if post is not None]
         return ctx.db.select_all(
             PostModel,
+            load_relations=[PostModel.author],
             order=order,
             offset=page * limit,
             limit=10

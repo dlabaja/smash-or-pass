@@ -30,6 +30,10 @@ class RegisterController(Controller):
         if not user:
             return self.get_template(error_message="Invalid data")
 
+        print(user)
+        print(user.username)
+        print(user.id)
+        print(user.is_admin)
         User.add_to_session(user)
 
         return redirect(url_for(PagesEnum.HOME))
