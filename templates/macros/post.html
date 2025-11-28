@@ -1,0 +1,26 @@
+{% macro render_post(post) %}
+<div class="post flex-column">
+    <div class="flex-column justifyCenter" style="height: 300px">
+        <img src="/static/uploads/{{ post.image_id }}"
+             alt="{{ post.description }}"
+             style="max-width: 200px">
+    </div>
+    <p>{{ post.description }}</p>
+    <p>{{ post.smashes }}</p>
+    <p>{{ post.passes }}</p>
+    <small>{{ post.uploaded }}</small>
+    <form action="{{ url_for('interact') }}" method="POST" style="display:inline">
+        <input type="hidden" name="post_id" value="{{ post.image_id }}">
+        <input type="hidden" name="is_smashed" value="true">
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <button type="submit">Smash</button>
+    </form>
+
+    <form action="{{ url_for('interact') }}" method="POST" style="display:inline">
+        <input type="hidden" name="post_id" value="{{ post.image_id }}">
+        <input type="hidden" name="is_smashed" value="false">
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <button type="submit">Pass</button>
+    </form>
+</div>
+{% endmacro %}

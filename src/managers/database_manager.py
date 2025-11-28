@@ -35,14 +35,21 @@ class DatabaseManager:
 
     # omg udělal jsem generiku v pythonu
     def select_first(self, model: Type[T], *conditions) -> Optional[T]:
-        select = self.select_all(model, *conditions)
+        select = self.select_all(model, *conditions, limit=1)
         if select:
             return select[0]
         return None
 
-    def select_all(self, model: Type[T], *conditions) -> Optional[T]:
+    def select_all(self, model: Type[T], *conditions, order=None, offset=None, limit=None) -> Optional[T]:
         stmt = select(model)
         for c in conditions:
             stmt = stmt.where(c)
+
+        if order is not None:
+            stmt = stmt.order_by(order)
+        if offset is not None:
+            stmt = stmt.offset(offset)
+        if limit is not None:
+            stmt = stmt.limit(limit)
         with Session(self.engine) as session:
             return session.execute(stmt).scalars().all()

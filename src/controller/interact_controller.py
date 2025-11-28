@@ -10,8 +10,9 @@ class InteractController(Controller):
     def _process_POST(self, request: Request, **kwargs):
         is_smashed = True if request.form.get("is_smashed") == "true" else False
         id = request.form.get("post_id")
+        next_url = request.form.get("next") or url_for(PagesEnum.HOME)
         if Post.user_interacted_already(id, User.get_id()):
-            return redirect(url_for(PagesEnum.POST, id=id))
+            return redirect(next_url)
 
         Post.interact(id, is_smashed)
-        return redirect(url_for(PagesEnum.POST, id=id))
+        return redirect(next_url)

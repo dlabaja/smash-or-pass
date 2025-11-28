@@ -42,3 +42,24 @@ class Post:
         return ctx.db.select_first(InteractionModel,
                                    InteractionModel.post_id == id,
                                    InteractionModel.user_id == user_id) is not None
+
+    @staticmethod
+    def get_feed(offset, order):
+        return ctx.db.select_all(
+            PostModel,
+            order=order,
+            offset=offset,
+            limit=10
+        )
+
+    @staticmethod
+    def get_top(offset):
+        return Post.get_feed(offset, PostModel.smashes.desc())
+
+    @staticmethod
+    def get_bottom(offset):
+        return Post.get_feed(offset, PostModel.passes.desc())
+
+    @staticmethod
+    def get_newest(offset):
+        return Post.get_feed(offset, PostModel.uploaded.desc())
