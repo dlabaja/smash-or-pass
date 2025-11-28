@@ -4,9 +4,11 @@
 {% block content %}
 
 {% if top_posts | length > 0 %}
-{{render_posts(newest_posts, "Newest posts", "newest")}}
-{{render_posts(top_posts, "Most smashed", "top")}}
-{{render_posts(bottom_posts, "Most passed", "bottom")}}
+<div class="flex-column" style="gap: 32px">
+    {{render_posts(newest_posts, "Newest posts", "newest")}}
+    {{render_posts(top_posts, "Most smashed", "top")}}
+    {{render_posts(bottom_posts, "Most passed", "bottom")}}
+</div>
 {% endif %}
 {% if top_posts | length == 0 %}
 <h1>Wow... you interacted with all the posts? epic</h1>

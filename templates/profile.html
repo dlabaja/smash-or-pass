@@ -2,9 +2,12 @@
 {% from "macros/posts.html" import render_posts with context %}
 
 {% block content %}
-<h1>Profile of {{ user.username }}</h1>
-<span>{{ user.registered }}</span>
-
-{{render_posts(smashed, "Smashed posts", "smashed")}}
-{{render_posts(passed, "Passed posts", "passed")}}
+<div class="flex-column" style="gap: 48px">
+    <div class="flex-column" style="gap: 8px">
+        <h1>Profile of {{ user.username }}</h1>
+        <h3>Member since: {{ user.registered | format_datetime("%d.%m.%Y") }}</h3>
+    </div>
+    {{render_posts(smashed, "Smashed posts", "smashed")}}
+    {{render_posts(passed, "Passed posts", "passed")}}
+</div>
 {% endblock %}

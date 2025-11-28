@@ -1,3 +1,8 @@
+.posts {
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
 .postContainer {
     border: 1px solid black;
     border-radius: 12px;
