@@ -56,6 +56,7 @@ class Post:
                 InteractionModel,
                 (InteractionModel.post_id == PostModel.image_id) & (InteractionModel.user_id == PostModel.author_id),
                 InteractionModel.id.is_(None),
+                load_relations=[PostModel.author],
                 order=order,
                 offset=page * limit,
                 limit=limit

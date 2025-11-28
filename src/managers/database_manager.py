@@ -1,7 +1,7 @@
 from typing import Type, Optional, TypeVar, Tuple, List
 
 from sqlalchemy import create_engine, select
-from sqlalchemy.orm import DeclarativeBase, Session
+from sqlalchemy.orm import DeclarativeBase, Session, selectinload
 
 
 class Base(DeclarativeBase):
@@ -41,27 +41,32 @@ class DatabaseManager:
             return select[0]
         return None
 
-    def select_all(self, model: Type[T], *conditions, order=None, offset=None, limit=None) -> Optional[T]:
+    def select_all(self, model: Type[T], *conditions, order=None, offset=None, limit=None, load_relations=None) -> \
+            Optional[T]:
         stmt = select(model)
-        stmt = self._apply_select_args(stmt, *conditions, order=order, offset=offset, limit=limit)
+        stmt = self._apply_select_args(stmt, *conditions, order=order, offset=offset, limit=limit,
+                                       load_relations=load_relations)
         with Session(self.engine) as session:
             return session.execute(stmt).scalars().all()
 
     def select_all_join(self, model1: Type[T], model2: Type[U], join_condition, *conditions, order=None, offset=None,
-                        limit=None) -> List[Tuple[Optional[T], Optional[U]]]:
+                        limit=None, load_relations=None) -> List[Tuple[Optional[T], Optional[U]]]:
         stmt = select(model1, model2) \
             .outerjoin(
             model2,
             join_condition
         )
-        stmt = self._apply_select_args(stmt, *conditions, order=order, offset=offset, limit=limit)
+        stmt = self._apply_select_args(stmt, *conditions, order=order, offset=offset, limit=limit,
+                                       load_relations=load_relations)
         with Session(self.engine) as session:
             rows = session.execute(stmt).all()
             return [(r[0], r[1]) for r in rows]
 
-    def _apply_select_args(self, stmt, *conditions, order=None, offset=None, limit=None):
+    def _apply_select_args(self, stmt, *conditions, order=None, offset=None, limit=None, load_relations=None):
         for c in conditions:
             stmt = stmt.where(c)
+        for r in load_relations or []:
+            stmt = stmt.options(selectinload(r))
 
         if order is not None:
             stmt = stmt.order_by(order)

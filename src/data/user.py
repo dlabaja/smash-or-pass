@@ -68,6 +68,7 @@ class User:
             (InteractionModel.post_id == PostModel.image_id) & (InteractionModel.user_id == PostModel.author_id),
             InteractionModel.user_id == user_id,
             InteractionModel.is_smashed == is_smashed,
+            load_relations=[PostModel.author],
             order=InteractionModel.date.desc(),
             offset=page * 10,
             limit=10

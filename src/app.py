@@ -1,3 +1,4 @@
+from datetime import datetime
 import os
 
 from flask import Flask, request, render_template, session
@@ -28,6 +29,13 @@ app.config['MAX_CONTENT_LENGTH'] = 30 * 1000 * 1000
 def global_jinja_vars():
     username = session.get(SessionsEnum.USERNAME)
     return dict(username=username)
+
+
+@app.template_filter('format_datetime')
+def format_datetime(value, fmt="%d.%m.%Y %H:%M"):
+    if isinstance(value, str):
+        value = datetime.fromisoformat(value)
+    return value.strftime(fmt)
 
 
 @app.errorhandler(RequestEntityTooLarge)

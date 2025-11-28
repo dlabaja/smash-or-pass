@@ -1,27 +1,33 @@
 {% macro render_post(post) %}
 <div class="postContainer flex-column">
-    <div class="flex-column justifyCenter" style="height: 300px">
+    <a href="/post/{{ post.image_id }}" class="postImgContainer">
         <img src="/static/uploads/{{ post.image_id }}"
              alt="{{ post.description }}"
-             style="max-width: 200px"
+             class="postImg"
         >
+    </a>
+    <span>by <a href="/profile/{{ post.author.username }}">@{{ post.author.username }}</a></span>
+    <span class="ellipsisMultiline">{{ post.description }}</span>
+    <div class="divider"></div>
+    <div class="flex-row postInteraction alignCenter">
+        <form action="{{ url_for('interact') }}" method="POST" style="display:inline">
+            <input type="hidden" name="post_id" value="{{ post.image_id }}">
+            <input type="hidden" name="is_smashed" value="true">
+            <input type="hidden" name="next" value="{{ request.path }}">
+            <button type="submit"><img class="interactionButton" src="../../static/img/smash.webp"/></button>
+        </form>
+        <span>Smashes: {{ post.smashes }}</span>
     </div>
-    <p>{{ post.description }}</p>
-    <p>{{ post.smashes }}</p>
-    <p>{{ post.passes }}</p>
-    <small>{{ post.uploaded }}</small>
-    <form action="{{ url_for('interact') }}" method="POST" style="display:inline">
-        <input type="hidden" name="post_id" value="{{ post.image_id }}">
-        <input type="hidden" name="is_smashed" value="true">
-        <input type="hidden" name="next" value="{{ request.path }}">
-        <button type="submit">Smash</button>
-    </form>
+    <div class="flex-row postInteraction alignCenter">
+        <form action="{{ url_for('interact') }}" method="POST" style="display:inline">
+            <input type="hidden" name="post_id" value="{{ post.image_id }}">
+            <input type="hidden" name="is_smashed" value="false">
+            <input type="hidden" name="next" value="{{ request.path }}">
+            <button type="submit"><img class="interactionButton" src="../../static/img/pass.webp"/></button>
+        </form>
+        <span>Passes: {{ post.passes }}</span>
+    </div>
 
-    <form action="{{ url_for('interact') }}" method="POST" style="display:inline">
-        <input type="hidden" name="post_id" value="{{ post.image_id }}">
-        <input type="hidden" name="is_smashed" value="false">
-        <input type="hidden" name="next" value="{{ request.path }}">
-        <button type="submit">Pass</button>
-    </form>
+    <small>{{ post.uploaded | format_datetime }}</small>
 </div>
 {% endmacro %}
