@@ -1,0 +1,5 @@
+flask
+sqlalchemy
+Pillow
+email-validator
+load-dotenv
