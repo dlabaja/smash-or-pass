@@ -19,6 +19,7 @@ class ProfileController(Controller):
         user_posts = Post.get_user_posts(user.id, page_user)
         smashed = Post.get_smashed(user.id, page_smashed)
         passed = Post.get_passed(user.id, page_passed)
+        print(user_posts, smashed, passed)
         return self.get_template(user=user,
                                  user_posts=user_posts,
                                  smashed=smashed,

@@ -54,7 +54,7 @@ class Post:
             results = ctx.db.select_all_join(
                 PostModel,
                 InteractionModel,
-                (InteractionModel.post_id == PostModel.image_id) & (InteractionModel.user_id == PostModel.author_id),
+                (InteractionModel.post_id == PostModel.image_id) & (InteractionModel.user_id == user_id),
                 InteractionModel.id.is_(None),
                 load_relations=[PostModel.author],
                 order=order,
@@ -87,7 +87,7 @@ class Post:
         results = ctx.db.select_all_join(
             PostModel,
             InteractionModel,
-            (InteractionModel.post_id == PostModel.image_id) & (InteractionModel.user_id == PostModel.author_id),
+            (InteractionModel.post_id == PostModel.image_id) & (InteractionModel.user_id == user_id),
             InteractionModel.user_id == user_id,
             InteractionModel.is_smashed == is_smashed,
             load_relations=[PostModel.author],
