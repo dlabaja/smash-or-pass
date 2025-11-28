@@ -1,4 +1,4 @@
-from typing import Type, Optional, TypeVar
+from typing import Type, Optional, TypeVar, Tuple, List
 
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import DeclarativeBase, Session
@@ -9,6 +9,7 @@ class Base(DeclarativeBase):
 
 
 T = TypeVar("T")
+U = TypeVar("U")
 
 
 class DatabaseManager:
@@ -42,6 +43,23 @@ class DatabaseManager:
 
     def select_all(self, model: Type[T], *conditions, order=None, offset=None, limit=None) -> Optional[T]:
         stmt = select(model)
+        stmt = self._apply_select_args(stmt, *conditions, order=order, offset=offset, limit=limit)
+        with Session(self.engine) as session:
+            return session.execute(stmt).scalars().all()
+
+    def select_all_join(self, model1: Type[T], model2: Type[U], join_condition, *conditions, order=None, offset=None,
+                        limit=None) -> List[Tuple[Optional[T], Optional[U]]]:
+        stmt = select(model1, model2) \
+            .outerjoin(
+            model2,
+            join_condition
+        )
+        stmt = self._apply_select_args(stmt, *conditions, order=order, offset=offset, limit=limit)
+        with Session(self.engine) as session:
+            rows = session.execute(stmt).all()
+            return [(r[0], r[1]) for r in rows]
+
+    def _apply_select_args(self, stmt, *conditions, order=None, offset=None, limit=None):
         for c in conditions:
             stmt = stmt.where(c)
 
@@ -51,5 +69,4 @@ class DatabaseManager:
             stmt = stmt.offset(offset)
         if limit is not None:
             stmt = stmt.limit(limit)
-        with Session(self.engine) as session:
-            return session.execute(stmt).scalars().all()
+        return stmt

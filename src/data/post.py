@@ -1,3 +1,5 @@
+from typing import List
+
 from src.ctx import ctx
 from src.data.user import User
 from src.models.interaction_model import InteractionModel
@@ -44,7 +46,21 @@ class Post:
                                    InteractionModel.user_id == user_id) is not None
 
     @staticmethod
-    def get_feed(offset, order):
+    def get_feed(offset, order) -> List[PostModel]:
+        user_id = User.get_id()
+        limit = 10
+
+        if user_id:
+            results = ctx.db.select_all_join(
+                PostModel,
+                InteractionModel,
+                (InteractionModel.post_id == PostModel.image_id) & (InteractionModel.user_id == PostModel.author_id),
+                InteractionModel.id.is_(None),
+                order=order,
+                offset=offset,
+                limit=limit
+            )
+            return [post for post, interaction in results if post is not None]
         return ctx.db.select_all(
             PostModel,
             order=order,

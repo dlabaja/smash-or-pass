@@ -51,3 +51,11 @@ class User:
     @staticmethod
     def get_id():
         return session.get(SessionsEnum.USER_ID)
+
+    @staticmethod
+    def get_smashed():
+        pass  # ctx.db.select_all(Int)
+
+    @staticmethod
+    def get_passed():
+        pass
