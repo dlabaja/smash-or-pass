@@ -1,7 +1,11 @@
+from typing import List
+
 from flask import session
 
 from src.ctx import ctx
 from src.enums.sessions_enum import SessionsEnum
+from src.models.interaction_model import InteractionModel
+from src.models.post_model import PostModel
 from src.models.user_model import UserModel
 from src.utils.hash_utils import hash_str, check_hash
 
@@ -45,6 +49,10 @@ class User:
         return ctx.db.select_first(UserModel, UserModel.id == id)
 
     @staticmethod
+    def get_by_username(username):
+        return ctx.db.select_first(UserModel, UserModel.username == username)
+
+    @staticmethod
     def is_logged():
         return session.get(SessionsEnum.USER_ID) is not None
 
@@ -53,9 +61,23 @@ class User:
         return session.get(SessionsEnum.USER_ID)
 
     @staticmethod
-    def get_smashed():
-        pass  # ctx.db.select_all(Int)
+    def _get_profile_posts(user_id, is_smashed, offset) -> List[PostModel]:
+        results = ctx.db.select_all_join(
+            PostModel,
+            InteractionModel,
+            (InteractionModel.post_id == PostModel.image_id) & (InteractionModel.user_id == PostModel.author_id),
+            InteractionModel.user_id == user_id,
+            InteractionModel.is_smashed == is_smashed,
+            order=InteractionModel.date.desc(),
+            offset=offset,
+            limit=10
+        )
+        return [post for post, interaction in results if post is not None]
 
     @staticmethod
-    def get_passed():
-        pass
+    def get_smashed(user_id, offset) -> List[PostModel]:
+        return User._get_profile_posts(user_id, True, offset)
+
+    @staticmethod
+    def get_passed(user_id, offset) -> List[PostModel]:
+        return User._get_profile_posts(user_id, False, offset)

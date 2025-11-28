@@ -1,4 +1,4 @@
-from flask import Request, session
+from flask import Request
 
 from src.controller.controller import Controller
 from src.data.post import Post

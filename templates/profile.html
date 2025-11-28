@@ -1,5 +1,10 @@
 {% extends "base.html" %}
+{% from "macros/posts.html" import render_posts %}
 
 {% block content %}
-<h1>Profile of {{ username }}</h1>
+<h1>Profile of {{ user.username }}</h1>
+<span>{{ user.registered }}</span>
+
+{{render_posts(smashed, "Smashed posts")}}
+{{render_posts(passed, "Passed posts")}}
 {% endblock %}

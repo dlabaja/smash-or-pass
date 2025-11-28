@@ -72,7 +72,7 @@ def post(id):
 
 @app.route("/profile/<username>")
 def profile(username):
-    return ProfileController().process_request(request)
+    return ProfileController().process_request(request, username=username)
 
 
 @app.route("/interact", methods=["POST"])

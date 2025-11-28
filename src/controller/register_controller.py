@@ -1,5 +1,5 @@
 from email_validator import validate_email
-from flask import url_for, session
+from flask import url_for
 from werkzeug.utils import redirect
 
 from src.controller.controller import Controller

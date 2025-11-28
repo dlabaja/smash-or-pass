@@ -1,0 +1,10 @@
+{% macro render_posts(posts, title) %}
+{% from "macros/post.html" import render_post %}
+
+<h2>{{title}}</h2>
+<div class="posts flex-row">
+    {% for post in posts %}
+    {{ render_post(post) }}
+    {% endfor %}
+</div>
+{% endmacro %}

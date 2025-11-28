@@ -1,9 +1,8 @@
-from flask import Request, session
+from flask import Request, abort
 
 from src.controller.controller import Controller
 from src.data.post import Post
 from src.data.user import User
-from src.enums.sessions_enum import SessionsEnum
 
 
 class PostController(Controller):
@@ -12,7 +11,7 @@ class PostController(Controller):
     def _process_GET(self, request: Request, **kwargs):
         post = Post.get(kwargs.get("id"))
         if not post:
-            return "Not found", 404
+            return abort(404)
 
         cannot_vote = Post.user_interacted_already(post.image_id, User.get_id()) or not User.is_logged()
         author = User.get(post.author_id)

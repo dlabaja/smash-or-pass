@@ -1,4 +1,4 @@
-from flask import Request, redirect, url_for, session
+from flask import Request, redirect, url_for
 
 from src.controller.controller import Controller
 from src.data.post import Post
