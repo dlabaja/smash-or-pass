@@ -5,6 +5,6 @@
 <h1>Profile of {{ user.username }}</h1>
 <span>{{ user.registered }}</span>
 
-{{render_posts(smashed, "Smashed posts")}}
-{{render_posts(passed, "Passed posts")}}
+{{render_posts(smashed, "Smashed posts", "smashed")}}
+{{render_posts(passed, "Passed posts", "passed")}}
 {% endblock %}

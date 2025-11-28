@@ -46,7 +46,7 @@ class Post:
                                    InteractionModel.user_id == user_id) is not None
 
     @staticmethod
-    def get_feed(offset, order) -> List[PostModel]:
+    def get_feed(page, order) -> List[PostModel]:
         user_id = User.get_id()
         limit = 10
 
@@ -57,25 +57,25 @@ class Post:
                 (InteractionModel.post_id == PostModel.image_id) & (InteractionModel.user_id == PostModel.author_id),
                 InteractionModel.id.is_(None),
                 order=order,
-                offset=offset,
+                offset=page * limit,
                 limit=limit
             )
             return [post for post, interaction in results if post is not None]
         return ctx.db.select_all(
             PostModel,
             order=order,
-            offset=offset,
+            offset=page * limit,
             limit=10
         )
 
     @staticmethod
-    def get_top(offset):
-        return Post.get_feed(offset, PostModel.smashes.desc())
+    def get_top(page):
+        return Post.get_feed(page, PostModel.smashes.desc())
 
     @staticmethod
-    def get_bottom(offset):
-        return Post.get_feed(offset, PostModel.passes.desc())
+    def get_bottom(page):
+        return Post.get_feed(page, PostModel.passes.desc())
 
     @staticmethod
-    def get_newest(offset):
-        return Post.get_feed(offset, PostModel.uploaded.desc())
+    def get_newest(page):
+        return Post.get_feed(page, PostModel.uploaded.desc())

@@ -61,7 +61,7 @@ class User:
         return session.get(SessionsEnum.USER_ID)
 
     @staticmethod
-    def _get_profile_posts(user_id, is_smashed, offset) -> List[PostModel]:
+    def _get_profile_posts(user_id, is_smashed, page) -> List[PostModel]:
         results = ctx.db.select_all_join(
             PostModel,
             InteractionModel,
@@ -69,15 +69,15 @@ class User:
             InteractionModel.user_id == user_id,
             InteractionModel.is_smashed == is_smashed,
             order=InteractionModel.date.desc(),
-            offset=offset,
+            offset=page * 10,
             limit=10
         )
         return [post for post, interaction in results if post is not None]
 
     @staticmethod
-    def get_smashed(user_id, offset) -> List[PostModel]:
-        return User._get_profile_posts(user_id, True, offset)
+    def get_smashed(user_id, page) -> List[PostModel]:
+        return User._get_profile_posts(user_id, True, page)
 
     @staticmethod
-    def get_passed(user_id, offset) -> List[PostModel]:
-        return User._get_profile_posts(user_id, False, offset)
+    def get_passed(user_id, page) -> List[PostModel]:
+        return User._get_profile_posts(user_id, False, page)

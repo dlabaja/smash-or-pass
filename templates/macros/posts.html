@@ -1,10 +1,22 @@
-{% macro render_posts(posts, title) %}
+{% macro render_posts(posts, title, pagination_name) %}
 {% from "macros/post.html" import render_post %}
 
-<h2>{{title}}</h2>
+<h2>{{ title }}</h2>
 <div class="posts flex-row">
     {% for post in posts %}
     {{ render_post(post) }}
     {% endfor %}
+</div>
+
+{% set page = request.args.get('page_' ~ pagination_name, 0) | int %}
+{% set limit = 10 %}
+
+<div class="pagination">
+    {% if page > 0 %}
+    <a href="?page_{{ pagination_name }}={{ page - 1 }}">Prev</a>
+    {% endif %}
+    {% if posts | length == limit %}
+    <a href="?page_{{ pagination_name }}={{ page + 1 }}">Next</a>
+    {% endif %}
 </div>
 {% endmacro %}
