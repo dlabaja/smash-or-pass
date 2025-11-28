@@ -18,7 +18,7 @@ class DatabaseManager:
         self.engine = None
 
     def start(self):
-        self.engine = create_engine("sqlite:///../database/database.db", echo=True)
+        self.engine = create_engine("sqlite:///database/database.db", echo=True)
         Base.metadata.create_all(self.engine)
 
     def add(self, object):
@@ -65,8 +65,9 @@ class DatabaseManager:
     def _apply_select_args(self, stmt, *conditions, order=None, offset=None, limit=None, load_relations=None):
         for c in conditions:
             stmt = stmt.where(c)
-        for r in load_relations or []:
-            stmt = stmt.options(selectinload(r))
+        if load_relations:
+            for r in load_relations:
+                stmt = stmt.options(selectinload(r))
 
         if order is not None:
             stmt = stmt.order_by(order)

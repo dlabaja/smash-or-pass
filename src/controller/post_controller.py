@@ -13,13 +13,5 @@ class PostController(Controller):
         if not post:
             return abort(404)
 
-        cannot_vote = Post.user_interacted_already(post.image_id, User.get_id()) or not User.is_logged()
         author = User.get(post.author_id)
-
-        return self.get_template(
-            post_id=post.image_id,
-            smashes=post.smashes,
-            passes=post.passes,
-            author=author.username,
-            cannot_vote=cannot_vote
-        )
+        return self.get_template(post_id=post.image_id, author=author.username)

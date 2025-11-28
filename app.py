@@ -4,7 +4,8 @@ import os
 from flask import Flask, request, render_template, session
 from werkzeug.exceptions import RequestEntityTooLarge
 
-from managers.start_manager import StartManager
+from src.data.post import Post
+from src.managers.start_manager import StartManager
 from src.controller.interact_controller import InteractController
 from src.controller.create_new_post_controller import CreateNewPostController
 from src.controller.home_controller import HomeController
@@ -16,12 +17,11 @@ from src.controller.register_controller import RegisterController
 from dotenv import load_dotenv
 
 from src.ctx import ctx
-from src.data.user import User
 from src.enums.sessions_enum import SessionsEnum
 
 load_dotenv()
 
-app = Flask(__name__, template_folder="../templates", static_folder="../static")
+app = Flask(__name__)
 app.secret_key = os.getenv("SECRET_KEY")
 app.config['MAX_CONTENT_LENGTH'] = 30 * 1000 * 1000
 
@@ -29,7 +29,7 @@ app.config['MAX_CONTENT_LENGTH'] = 30 * 1000 * 1000
 @app.context_processor
 def global_jinja_vars():
     username = session.get(SessionsEnum.USERNAME)
-    can_vote = User.is_logged()
+    can_vote = Post.can_vote
     return dict(username=username, can_vote=can_vote)
 
 

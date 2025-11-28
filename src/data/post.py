@@ -81,3 +81,41 @@ class Post:
     @staticmethod
     def get_newest(page):
         return Post.get_feed(page, PostModel.uploaded.desc())
+
+    @staticmethod
+    def _get_profile_posts(user_id, is_smashed, page) -> List[PostModel]:
+        results = ctx.db.select_all_join(
+            PostModel,
+            InteractionModel,
+            (InteractionModel.post_id == PostModel.image_id) & (InteractionModel.user_id == PostModel.author_id),
+            InteractionModel.user_id == user_id,
+            InteractionModel.is_smashed == is_smashed,
+            load_relations=[PostModel.author],
+            order=InteractionModel.date.desc(),
+            offset=page * 10,
+            limit=10
+        )
+        return [post for post, interaction in results if post is not None]
+
+    @staticmethod
+    def get_smashed(user_id, page) -> List[PostModel]:
+        return Post._get_profile_posts(user_id, True, page)
+
+    @staticmethod
+    def get_passed(user_id, page) -> List[PostModel]:
+        return Post._get_profile_posts(user_id, False, page)
+
+    @staticmethod
+    def get_user_posts(user_id, page) -> List[PostModel]:
+        return ctx.db.select_all(
+            PostModel,
+            PostModel.author_id == user_id,
+            load_relations=[PostModel.author],
+            order=PostModel.uploaded.desc(),
+            offset=page * 10,
+            limit=10
+        )
+
+    @staticmethod
+    def can_vote(image_id):
+        return User.is_logged() and not Post.user_interacted_already(image_id, User.get_id())

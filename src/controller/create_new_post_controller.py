@@ -43,7 +43,7 @@ class CreateNewPostController(Controller):
         try:
             with Image.open(file.stream) as img:
                 img.load()
-                img.save(Path("..", "static", "uploads", id), "WEBP")
+                img.save(Path("static", "uploads", id), "WEBP")
         except Exception as e:
             print(e)
             return False
