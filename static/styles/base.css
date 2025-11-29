@@ -54,3 +54,7 @@ a {
     transform: scale(1)
 }
 
+.quote {
+    margin: 32px 0;
+    color: GrayText;
+}

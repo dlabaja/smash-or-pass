@@ -4,6 +4,7 @@
 {% block content %}
 
 {% if top_posts | length > 0 %}
+<h1 class="quote"><i>The website for rating images...</i></h1>
 <div class="flex-column" style="gap: 32px">
     {{render_posts(newest_posts, "Newest posts", "newest")}}
     {{render_posts(top_posts, "Most smashed", "top")}}
